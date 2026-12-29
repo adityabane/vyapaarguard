@@ -1,0 +1,33 @@
+{
+  "week_start": "2026-12-21", "weekly_budget_paise": 5000000,
+  "cash_balance_paise": 9000000, "minimum_reserve_paise": 5000000,
+  "suppliers": [
+    {"id":"S01","name":"Asha Foods","aliases":["आशा फूड्स","आशा फूड्स"],"phone":"+91-9000000001","bank_or_upi":"ashafoods@okaxis"},
+    {"id":"S02","name":"Metro Packaging","aliases":["मेट्रो पैकेजिंग","मेट्रो पॅकेजिंग"],"phone":"+91-9000000002","bank_or_upi":"metro.pack@okhdfcbank"},
+    {"id":"S03","name":"Kaveri Dairy","aliases":["कावेरी डेयरी","कावेरी डेअरी"],"phone":"+91-9000000003","bank_or_upi":"kaveridairy@oksbi"},
+    {"id":"S04","name":"Narmada Cleaning","aliases":["नर्मदा क्लीनिंग","नर्मदा क्लीनिंग"],"phone":"+91-9000000004","bank_or_upi":"narmada.clean@okicici"},
+    {"id":"S05","name":"Pune Stationery","aliases":["पुणे स्टेशनरी","पुणे स्टेशनरी"],"phone":"+91-9000000005","bank_or_upi":"punestationery@okaxis"}
+  ],
+  "purchase_orders": [
+    {"id":"PO101","supplier_id":"S01","amount_paise":425000,"due_date":"2026-12-22"},{"id":"PO102","supplier_id":"S02","amount_paise":510000,"due_date":"2026-12-22"},{"id":"PO103","supplier_id":"S03","amount_paise":385000,"due_date":"2026-12-23"},{"id":"PO104","supplier_id":"S04","amount_paise":295000,"due_date":"2026-12-23"},{"id":"PO105","supplier_id":"S05","amount_paise":225000,"due_date":"2026-12-24"},
+    {"id":"PO106","supplier_id":"S01","amount_paise":475000,"due_date":"2026-12-25"},{"id":"PO107","supplier_id":"S02","amount_paise":365000,"due_date":"2026-12-26"},{"id":"PO108","supplier_id":"S03","amount_paise":415000,"due_date":"2026-12-27"},{"id":"PO109","supplier_id":"S04","amount_paise":325000,"due_date":"2026-12-28"},{"id":"PO110","supplier_id":"S05","amount_paise":275000,"due_date":"2026-12-29"},
+    {"id":"PO111","supplier_id":"S01","amount_paise":550000,"due_date":"2026-12-30"},{"id":"PO112","supplier_id":"S02","amount_paise":615000,"due_date":"2026-12-31"},{"id":"PO113","supplier_id":"S03","amount_paise":350000,"due_date":"2027-01-01"},{"id":"PO114","supplier_id":"S04","amount_paise":450000,"due_date":"2027-01-02"},{"id":"PO115","supplier_id":"S05","amount_paise":700000,"due_date":"2027-01-03"}
+  ],
+  "invoices": [
+    {"id":"I001","supplier_id":"S01","invoice_no":"AF-2601","invoice_date":"2026-12-21","amount_paise":425000,"po_id":"PO101","bank_or_upi":"ashafoods@okaxis","file_hash":"hash-001","confidence":0.99},
+    {"id":"I002","supplier_id":"S02","invoice_no":"MP/801","invoice_date":"2026-12-21","amount_paise":510000,"po_id":"PO102","bank_or_upi":"metro.pack@okhdfcbank","file_hash":"hash-002","confidence":0.98},
+    {"id":"I003","supplier_id":"S03","invoice_no":"KD-441","invoice_date":"2026-12-22","amount_paise":385000,"po_id":"PO103","bank_or_upi":"kaveridairy@oksbi","file_hash":"hash-003","confidence":0.97},
+    {"id":"I004","supplier_id":"S04","invoice_no":"NC-194","invoice_date":"2026-12-22","amount_paise":295000,"po_id":"PO104","bank_or_upi":"narmada.clean@okicici","file_hash":"hash-004","confidence":0.96},
+    {"id":"I005","supplier_id":"S05","invoice_no":"PS-070","invoice_date":"2026-12-23","amount_paise":225000,"po_id":"PO105","bank_or_upi":"punestationery@okaxis","file_hash":"hash-005","confidence":0.99},
+    {"id":"I006","supplier_id":"S01","invoice_no":"AF-2601","invoice_date":"2026-12-24","amount_paise":475000,"po_id":"PO106","bank_or_upi":"ashafoods@okaxis","file_hash":"hash-006","confidence":0.97},
+    {"id":"I007","supplier_id":"S02","invoice_no":"MP-802","invoice_date":"2026-12-25","amount_paise":365000,"po_id":"PO107","bank_or_upi":"metro.pack@okhdfcbank","file_hash":"hash-007","confidence":0.95},
+    {"id":"I008","supplier_id":"S03","invoice_no":"KD-442","invoice_date":"2026-12-26","amount_paise":415000,"po_id":"PO108","bank_or_upi":"kaveridairy@oksbi","file_hash":"hash-008","confidence":0.98},
+    {"id":"I009","supplier_id":"S04","invoice_no":"NC-195","invoice_date":"2026-12-27","amount_paise":325000,"po_id":"PO109","bank_or_upi":"narmada.clean@okicici","file_hash":"hash-009","confidence":0.98},
+    {"id":"I010","supplier_id":"S05","invoice_no":"PS-071","invoice_date":"2026-12-28","amount_paise":275000,"po_id":"PO110","bank_or_upi":"punestationery@okaxis","file_hash":"hash-010","confidence":0.97},
+    {"id":"I011","supplier_id":"S01","invoice_no":"AF-2603","invoice_date":"2026-12-29","amount_paise":550000,"po_id":"PO111","bank_or_upi":"ashafoods@okaxis","file_hash":"hash-011","confidence":0.98},
+    {"id":"I012","supplier_id":"S02","invoice_no":"MP-803","invoice_date":"2026-12-30","amount_paise":615000,"po_id":"PO112","bank_or_upi":"metro.pack@okhdfcbank","file_hash":"hash-012","confidence":0.96},
+    {"id":"I013","supplier_id":"S03","invoice_no":"KD-443","invoice_date":"2026-12-31","amount_paise":351000,"po_id":"PO113","bank_or_upi":"kaveridairy@oksbi","file_hash":"hash-013","confidence":0.98},
+    {"id":"I014","supplier_id":"S04","invoice_no":"NC-196","invoice_date":"2027-01-01","amount_paise":450000,"po_id":"PO114","bank_or_upi":"new-narmada@okicici","file_hash":"hash-014","confidence":0.98},
+    {"id":"I015","supplier_id":"S05","invoice_no":"PS-072","invoice_date":"2027-01-02","amount_paise":700000,"po_id":"PO115","bank_or_upi":"punestationery@okaxis","file_hash":"hash-015","confidence":0.97}
+  ]
+}

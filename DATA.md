@@ -1,0 +1,7 @@
+# Data
+
+All supplier, purchase-order, invoice, phone, bank/UPI, payment, cash-balance and audit values in the bundled demo are synthetic. The 15-invoice demo week is stored in `data/seed.json`; it was authored as a small deterministic fixture to exercise clean payments, a duplicate, amount mismatch, changed payee details and the weekly budget limit. The synthetic cash balance and reserve are set so the first normal payment does not warn and a later payment crosses the reserve once. It does not come from real businesses or payment records.
+
+The extraction examples in `data/expected.json` and files under `data/samples/` were generated for this prototype in English, Hindi and Marathi, as typed text, PDFs, scans and photos. They are examples, not a representative accuracy benchmark. The manual baseline CSV currently contains only its header, so duplicate/fraud comparison is not measured.
+
+Limitations: the fixture is small and hand-selected; synthetic OCR images do not represent real-world document variety. Hindi and Marathi photo extraction and especially English translation may be weak, so fields need owner review. Tesseract may also miss or misread text. Cashfree uses sandbox/test beneficiary values mapped to synthetic suppliers when explicitly configured; otherwise the default is the local mock adapter. Neither path demonstrates production payment readiness or verifies real supplier banking details.

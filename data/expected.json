@@ -1,0 +1,30 @@
+{
+  "week_start": "2026-12-21",
+  "weekly_budget_paise": 5000000,
+  "expected": {
+    "auto_pay": ["I001", "I002", "I003", "I004", "I005", "I007", "I008", "I009", "I010", "I011", "I012"],
+    "block": {
+      "I006": "Duplicate supplier invoice number after normalization",
+      "I015": "Weekly payment budget would be exceeded"
+    },
+    "hold": {
+      "I013": "Invoice amount differs from PO by more than ₹1",
+      "I014": "Bank or UPI differs from supplier master; owner phone verification required"
+    }
+  },
+  "notes": "Synthetic suppliers, phone numbers, bank/UPI handles, invoice IDs and hashes. All money values are integer paise. I014 verification never changes the supplier master.",
+  "extraction": [
+    {"file":"typed_en.txt","language":"en","input_type":"text","expected":{"supplier_id":"S01","invoice_number":"AF-SAMPLE-01","invoice_date":"2026-12-21","amount_paise":425000,"po_reference":"PO101","upi_or_bank":"ashafoods@okaxis"}},
+    {"file":"pdf_en.pdf","language":"en","input_type":"pdf","expected":{"supplier_id":"S01","invoice_number":"AF-SAMPLE-01","invoice_date":"2026-12-21","amount_paise":425000,"po_reference":"PO101","upi_or_bank":"ashafoods@okaxis"}},
+    {"file":"scan_en.png","language":"en","input_type":"scan","expected":{"supplier_id":"S01","invoice_number":"AF-SAMPLE-01","invoice_date":"2026-12-21","amount_paise":425000,"po_reference":"PO101","upi_or_bank":"ashafoods@okaxis"}},
+    {"file":"photo_en.jpg","language":"en","input_type":"photo","expected":{"supplier_id":"S01","invoice_number":"AF-SAMPLE-01","invoice_date":"2026-12-21","amount_paise":425000,"po_reference":"PO101","upi_or_bank":"ashafoods@okaxis"}},
+    {"file":"typed_hi.txt","language":"hi","input_type":"text","expected":{"supplier_id":"S03","invoice_number":"KD-SAMPLE-02","invoice_date":"2026-12-22","amount_paise":385000,"po_reference":"PO103","upi_or_bank":"kaveridairy@oksbi"}},
+    {"file":"pdf_hi.pdf","language":"hi","input_type":"pdf","expected":{"supplier_id":"S03","invoice_number":"KD-SAMPLE-02","invoice_date":"2026-12-22","amount_paise":385000,"po_reference":"PO103","upi_or_bank":"kaveridairy@oksbi"}},
+    {"file":"scan_hi.png","language":"hi","input_type":"scan","expected":{"supplier_id":"S03","invoice_number":"KD-SAMPLE-02","invoice_date":"2026-12-22","amount_paise":385000,"po_reference":"PO103","upi_or_bank":"kaveridairy@oksbi"}},
+    {"file":"photo_hi.jpg","language":"hi","input_type":"photo","expected":{"supplier_id":"S03","invoice_number":"KD-SAMPLE-02","invoice_date":"2026-12-22","amount_paise":385000,"po_reference":"PO103","upi_or_bank":"kaveridairy@oksbi"}},
+    {"file":"typed_mr.txt","language":"mr","input_type":"text","expected":{"supplier_id":"S04","invoice_number":"NC-SAMPLE-03","invoice_date":"2026-12-23","amount_paise":295000,"po_reference":"PO104","upi_or_bank":"narmada.clean@okicici"}},
+    {"file":"pdf_mr.pdf","language":"mr","input_type":"pdf","expected":{"supplier_id":"S04","invoice_number":"NC-SAMPLE-03","invoice_date":"2026-12-23","amount_paise":295000,"po_reference":"PO104","upi_or_bank":"narmada.clean@okicici"}},
+    {"file":"scan_mr.png","language":"mr","input_type":"scan","expected":{"supplier_id":"S04","invoice_number":"NC-SAMPLE-03","invoice_date":"2026-12-23","amount_paise":295000,"po_reference":"PO104","upi_or_bank":"narmada.clean@okicici"}},
+    {"file":"photo_mr.jpg","language":"mr","input_type":"photo","expected":{"supplier_id":"S04","invoice_number":"NC-SAMPLE-03","invoice_date":"2026-12-23","amount_paise":295000,"po_reference":"PO104","upi_or_bank":"narmada.clean@okicici"}}
+  ]
+}

@@ -1,0 +1,1 @@
+"""VyapaarGuard local payment prototype."""

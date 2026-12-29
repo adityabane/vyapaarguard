@@ -1,0 +1,38 @@
+# Python and test caches
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.cache/
+cache/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+rzp-key.csv
+APIKeycashre.csv
+
+# Local databases and uploads
+*.sqlite3
+*.sqlite
+*.db
+data/uploads/
+uploads/
+
+# Frontend build/install output
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+__pycache__/
+*.db
+*.sqlite
+uploads/
+cache/
+*.pem
+
+keys/
