@@ -1,9 +1,11 @@
 """Payment adapters. Mock is the default; Cashfree is pinned to sandbox."""
 from dataclasses import dataclass
 import hashlib
+import base64
 import json
 import logging
 import os
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -75,10 +77,23 @@ class CashfreeSandboxAdapter(PaymentAdapter):
         if query:
             url += "?" + urllib.parse.urlencode(query)
         body = json.dumps(payload).encode() if payload is not None else None
-        req = urllib.request.Request(url, data=body, method=method, headers={
+        headers = {
             "x-client-id": self.client_id, "x-client-secret": self.client_secret,
             "x-api-version": self.API_VERSION, "Content-Type": "application/json",
-        })
+        }
+        public_key_path = os.getenv("CASHFREE_PUBLIC_KEY_PATH")
+        if public_key_path:
+            from cryptography.hazmat.primitives import hashes, serialization
+            from cryptography.hazmat.primitives.asymmetric import padding
+            with open(public_key_path, "rb") as key_file:
+                public_key = serialization.load_pem_public_key(key_file.read())
+            timestamp = str(int(time.time()))
+            encrypted = public_key.encrypt(
+                f"{self.client_id}.{timestamp}".encode(),
+                padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA1()), algorithm=hashes.SHA1(), label=None),
+            )
+            headers["x-cf-signature"] = base64.b64encode(encrypted).decode("ascii")
+        req = urllib.request.Request(url, data=body, method=method, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=20) as response:
                 body = json.loads(response.read() or b"{}")

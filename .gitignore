@@ -11,6 +11,7 @@ cache/
 !.env.example
 rzp-key.csv
 APIKeycashre.csv
+*.pem
 
 # Local databases and uploads
 *.sqlite3

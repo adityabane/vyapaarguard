@@ -1,5 +1,37 @@
 from vyapaar_guard.payments import CashfreeSandboxAdapter, MockPaymentAdapter, build_payment_adapter
 from contextlib import contextmanager
+import base64
+import time
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import padding, rsa
+
+
+def test_cashfree_request_has_fresh_public_key_signature(monkeypatch, tmp_path):
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    pem = tmp_path / "cashfree.pem"
+    pem.write_bytes(key.public_key().public_bytes(
+        serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
+    monkeypatch.setenv("CASHFREE_PUBLIC_KEY_PATH", str(pem))
+    adapter = CashfreeSandboxAdapter("test-id", "test-secret")
+    signatures = []
+
+    class Response:
+        status = 200
+        def __enter__(self): return self
+        def __exit__(self, *args): pass
+        def read(self): return b"{}"
+
+    def open_request(req, timeout):
+        signatures.append(req.get_header("X-cf-signature"))
+        return Response()
+
+    monkeypatch.setattr("urllib.request.urlopen", open_request)
+    adapter._request("GET", "/transfers")
+    signature = base64.b64decode(signatures[0])
+    decrypted = key.decrypt(signature, padding.OAEP(
+        mgf=padding.MGF1(algorithm=hashes.SHA1()), algorithm=hashes.SHA1(), label=None))
+    client_id, timestamp = decrypted.decode().split(".")
+    assert client_id == "test-id" and abs(int(timestamp) - int(time.time())) <= 2
 
 
 def test_cashfree_uses_sandbox_only_and_test_supplier_data(monkeypatch):
