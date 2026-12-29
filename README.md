@@ -61,3 +61,7 @@ Click **Reset demo**, then **Run demo week**. It processes the 15 synthetic invo
 Verification: `python3 -m pytest -q` passed **31 tests**, including a mocked daily-quota 429 fallback test; `npm run build` passed. I also reset and ran the full week twice against the configured real Cashfree sandbox API: both runs matched `data/expected.json`, each had 11 successful Cashfree test payments, 2 holds and 2 blocks, and each showed one cash warning. A daily-quota 429 is not retried: started Cashfree payments are checked, then pending invoices use the Standard pipeline. The responsive layout uses separate tabs, a mobile drawer and card-form tables; the assistant floats over every tab. Run `python scripts/evaluate.py` for extraction, PO matching and rules metrics split by language, input type and engine. The manual duplicate/fraud baseline is empty, so that comparison says **not measured**.
 
 See [DATA.md](DATA.md) for synthetic data provenance and limitations. `.env.example` documents configuration; `.env`, databases, caches and uploads are ignored by Git.
+
+Payments run in Cashfree's sandbox locally (shown in the demo video). The live
+demo uses a labelled mock adapter because Cashfree requires IP whitelisting and
+the free host has no dedicated IP. No real money is moved.
