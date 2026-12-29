@@ -17,6 +17,7 @@ from typing import Any
 from fastapi import FastAPI, File, HTTPException, UploadFile, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .payments import CashfreeSandboxAdapter, MockPaymentAdapter, build_payment_adapter
@@ -911,3 +912,14 @@ def reset_demo() -> dict:
         db.commit()
         seed(db)
     return {"reset": True, "invoices": 15, "payment_mode": payment_mode()}
+
+
+@app.on_event("startup")
+def initialize_database() -> None:
+    with connect(DB_PATH) as db:
+        seed(db)
+
+
+frontend_dist = Path(__file__).resolve().parents[1] / "frontend" / "dist"
+if frontend_dist.is_dir():
+    app.mount("/", StaticFiles(directory=frontend_dist, html=True), name="frontend")

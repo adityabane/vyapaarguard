@@ -389,10 +389,6 @@ def _ocr_images(images: list[bytes], db, source: str) -> dict[str, Any]:
         raise RuntimeError("Image OCR needs pytesseract and Pillow (install requirements.txt)") from exc
     binary = shutil.which("tesseract")
     if not binary:
-        windows_binary = Path("C:/Program Files/Tesseract-OCR/tesseract.exe")
-        if windows_binary.exists():
-            binary = str(windows_binary)
-    if not binary:
         raise RuntimeError("Tesseract OCR is not installed or not on PATH")
     pytesseract.pytesseract.tesseract_cmd = binary
     trained_data = Path(__file__).resolve().parents[1] / "data" / "tessdata"

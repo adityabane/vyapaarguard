@@ -1,6 +1,6 @@
 import { ChangeEvent, FormEvent, useEffect, useMemo, useRef, useState } from 'react'
 
-const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://127.0.0.1:8000' : '')
 type Invoice = { id:string; supplier_id:string; invoice_no:string; invoice_date:string; amount_paise:number; po_id:string|null; po_amount_paise?:number|null; bank_or_upi:string|null; supplier_bank_or_upi?:string|null; file_hash:string; confidence:number; status:string; reason?:string; payment_id?:string|null }
 type Supplier = { id:string; name:string; phone:string; bank_or_upi:string }
 type PaymentRow = { id:string; invoice_id:string; invoice_no:string; supplier_name:string|null; amount_paise:number; mode:string; status:string; status_label?:string; source_label?:string; event_code?:string; cf_transfer_id?:string|null; reason?:string; created_at:string; message:string }
