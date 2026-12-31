@@ -1,1 +1,16 @@
 invoice_id,expected_catch,category
+I001,false,assumed_no_check
+I002,false,assumed_no_check
+I003,false,assumed_no_check
+I004,false,assumed_no_check
+I005,false,assumed_no_check
+I006,false,assumed_no_check
+I007,false,assumed_no_check
+I008,false,assumed_no_check
+I009,false,assumed_no_check
+I010,false,assumed_no_check
+I011,false,assumed_no_check
+I012,false,assumed_no_check
+I013,false,assumed_no_check
+I014,false,assumed_no_check
+I015,false,assumed_no_check

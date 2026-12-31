@@ -9,6 +9,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 
 LOGGER = logging.getLogger(__name__)
 
@@ -134,9 +135,8 @@ class CashfreeSandboxAdapter(PaymentAdapter):
         bank = self.TEST_BANKS.get(supplier_id or "")
         if not bank:
             return MockPaymentAdapter(f"No Cashfree sandbox test bank mapping for supplier {supplier_id}; used mock.").pay(invoice_id, amount_paise, idempotency_key)
-        token = hashlib.sha256(idempotency_key.encode()).hexdigest()[:24]
-        run_part = "".join(ch for ch in (run_id or "MANUAL") if ch.isalnum()).upper()[:8] or "MANUAL"
-        transfer_id = f"VG_{run_part}_{token[:20]}"
+        token = hashlib.sha256(idempotency_key.encode()).hexdigest()[:12].upper()
+        transfer_id = f"VG_{token}_{uuid.uuid5(uuid.NAMESPACE_URL, idempotency_key).hex[:12].upper()}"
         beneficiary_id = f"VG_{supplier_id}"
         try:
             code, body = self._request("POST", "/beneficiary", {
@@ -172,6 +172,8 @@ class CashfreeSandboxAdapter(PaymentAdapter):
             })
             if code >= 500:
                 # Cashfree documents that 5xx must be status checked, never re-submitted.
+                body = self._status(transfer_id)
+            elif code == 409:
                 body = self._status(transfer_id)
             elif code >= 400:
                 return MockPaymentAdapter(f"Cashfree sandbox request rejected ({code}): {body.get('message', 'request error')}; used mock.").pay(invoice_id, amount_paise, idempotency_key)

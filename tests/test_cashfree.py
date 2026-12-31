@@ -77,6 +77,22 @@ def test_cashfree_pending_is_checked_and_never_mocked(monkeypatch):
     assert calls == [("POST", "/beneficiary"), ("POST", "/transfers"), ("GET", "/transfers")]
 
 
+def test_cashfree_transfer_conflict_checks_existing_id_without_mock(monkeypatch):
+    adapter = CashfreeSandboxAdapter("test-id", "test-secret")
+    calls = []
+    def request(method, path, payload=None, query=None):
+        calls.append((method, path, payload, query))
+        if path == "/beneficiary": return 201, {"beneficiary_id": "VG_S01"}
+        if method == "POST": return 409, {"message": "Transfer Id already exists"}
+        assert query["transfer_id"] == calls[1][2]["transfer_id"]
+        return 200, {"status": "SUCCESS", "cf_transfer_id": "cf-existing"}
+    monkeypatch.setattr(adapter, "_request", request)
+    result = adapter.pay("I001", 425000, "invoice:I001", "S01")
+    assert result.mode == "CASHFREE TEST" and result.status == "SUCCESS"
+    assert calls[2][0:2] == ("GET", "/transfers")
+    assert len(calls[1][2]["transfer_id"]) <= 40
+
+
 def test_existing_bank_beneficiary_uses_resolved_id(monkeypatch):
     adapter = CashfreeSandboxAdapter("test-id", "test-secret")
     calls = []
